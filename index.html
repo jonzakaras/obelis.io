@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Obelis — Fractional Data Leadership</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0c;
+      --paper: #f5f2ec;
+      --accent: #b5480f;
+      --muted: #7a776f;
+      --rule: #d6d1c8;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+    }
+
+    /* Decorative vertical rule */
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -2.5rem;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--accent) 15%, var(--accent) 85%, transparent);
+      opacity: 0.3;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 1.5rem;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.1s;
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .wordmark-name {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .wordmark-name span {
+      color: var(--accent);
+    }
+
+    .wordmark-url {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .header-tag {
+      text-align: right;
+    }
+
+    .header-tag p {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.25s;
+    }
+
+    .hero-headline {
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1.35;
+      max-width: 620px;
+      margin-bottom: 1.1rem;
+      color: var(--ink);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-body {
+      font-size: 1.08rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #3a3832;
+      max-width: 640px;
+    }
+
+    /* ── DIVIDER ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.2rem 0;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.35s;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .ornament-mark {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.45s;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem 2.5rem;
+    }
+
+    .service-item {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.9rem;
+    }
+
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── FOR WHOM ── */
+    .for-whom {
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.55s;
+    }
+
+    .for-whom-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #3a3832;
+      max-width: 640px;
+    }
+
+    .for-whom-body strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ── PROOF ── */
+    .proof {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.8rem;
+      position: relative;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.65s;
+    }
+
+    .proof::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--accent);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+    }
+
+    .proof-text {
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.7;
+      padding-top: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .proof-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── ENGAGEMENT ── */
+    .engagement {
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.72s;
+    }
+
+    .engagement-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .eng-item {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.8rem;
+    }
+
+    .eng-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .eng-value {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--ink);
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.82s;
+    }
+
+    .cta-left h3 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .cta-left h3 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .cta-left p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .cta-email {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--paper);
+      background: var(--accent);
+      padding: 0.75rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cta-email:hover {
+      background: var(--ink);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.9s;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rule);
+    }
+
+    /* ── ANIMATION ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .engagement-cols { grid-template-columns: 1fr 1fr; }
+      header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .header-tag { text-align: left; }
+      .cta { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .wordmark-name { font-size: 2.2rem; }
+      .page::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="wordmark">
+      <div class="wordmark-name">OB<span>E</span>LIS</div>
+      <div class="wordmark-url">obelis.io</div>
+    </div>
+    <div class="header-tag">
+      <p>Fractional Data Leadership<br/>for Organizations Ready to Move Forward</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-headline">
+      Your data strategy shouldn't wait<br/>
+      for a <em>full-time hire</em> to exist.
+    </h1>
+    <p class="hero-body">
+      Most organizations already have the data. What they lack is an experienced leader who can turn scattered pipelines, siloed reports, and mounting technical debt into a coherent architecture that actually serves the business. Obelis brings that leadership on a fractional basis — embedded, strategic, and immediately operational.
+    </p>
+  </section>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">What We Do</div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <section class="services">
+    <div class="section-label">Services</div>
+    <div class="services-grid">
+
+      <div class="service-item">
+        <div class="service-title">Data Strategy & Architecture</div>
+        <div class="service-desc">Federated lakehouses, modern data stack design, multi-cloud integration, and governance frameworks built to scale.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">Fractional CDO Retainer</div>
+        <div class="service-desc">Ongoing monthly engagement — executive-level data leadership without the full-time overhead. Strategy, stakeholder alignment, and hands-on advisory.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">Data Platform Assessments</div>
+        <div class="service-desc">Structured 4–6 week engagements that inventory your current state, identify gaps, and deliver a prioritized modernization roadmap.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">Pipeline Modernization</div>
+        <div class="service-desc">Migration from legacy tools (Alteryx, SSIS, manual ETL) to dbt, Airflow, and cloud-native architectures. Lineage, testing, and CI/CD included.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">AI & Analytics Readiness</div>
+        <div class="service-desc">Preparing your data infrastructure for machine learning, semantic search, and agentic AI — from data quality to vector-ready pipelines.</div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-title">Workshops & Training</div>
+        <div class="service-desc">Half-day or full-day sessions for data and analytics teams on modern stack tooling, dbt Mesh, lakehouse patterns, and data governance.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="for-whom">
+    <div class="section-label">Who This Is For</div>
+    <p class="for-whom-body">
+      Obelis works with <strong>mid-market organizations, technology companies, and mission-driven institutions</strong> that have outgrown their data infrastructure but aren't yet ready for a full-time data executive. If your team is spending more time explaining your data than using it — or if data decisions are being made without a senior voice in the room — this is for you.
+    </p>
+  </section>
+
+  <div class="proof">
+    <p class="proof-text">
+      Over two decades of experience designing data systems that serve real decisions — spanning federated architecture, cloud-native engineering, and the organizational change required to make data actually matter.
+    </p>
+    <div class="proof-attr">Jon Zakaras — Founder, Obelis</div>
+  </div>
+
+  <section class="engagement">
+    <div class="section-label">How Engagements Work</div>
+    <div class="engagement-cols">
+
+      <div class="eng-item">
+        <div class="eng-label">Assessment</div>
+        <div class="eng-value">4–6 week scoped project. Current-state review, gap analysis, and prioritized roadmap. Fixed fee.</div>
+      </div>
+
+      <div class="eng-item">
+        <div class="eng-label">Fractional Retainer</div>
+        <div class="eng-value">Ongoing monthly engagement. ~2 days/month. Strategy, reviews, and stakeholder deliverables.</div>
+      </div>
+
+      <div class="eng-item">
+        <div class="eng-label">Advisory</div>
+        <div class="eng-value">Lightweight strategic counsel. Ideal for teams with internal execution capacity needing senior guidance.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="cta-left">
+      <h3>Ready to start a <em>conversation?</em></h3>
+      <p>No decks required. Just a 30-minute call.</p>
+    </div>
+    <a class="cta-email" href="mailto:jon.zakaras@obelis.io">jon.zakaras@obelis.io</a>
+  </div>
+
+  <footer>
+    <p>Obelis
